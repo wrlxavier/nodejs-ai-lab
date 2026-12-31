@@ -29,15 +29,16 @@ nodejs-ai-lab/
 ├── README.md                    # Repository guide, scope, and conventions (this file)
 ├── .gitignore                   # Shared ignore rules for Node.js, env files, and local state
 ├── docs/                        # Optional cross-cutting notes and ecosystem comparisons
-└── studies/                     # Self-contained technical studies
-    └── <study-name>/            # One isolated directory per topic or prototype
-        ├── README.md            # What is being explored, setup steps, and key takeaways
-        ├── package.json         # Isolated dependencies and runnable scripts
-        ├── package-lock.json    # Pinned dependency versions for reproducibility
-        ├── tsconfig.json        # TypeScript compiler config (when using TypeScript)
-        ├── .env.example         # Template of required environment variables (when needed)
-        ├── src/                 # Study source code
-        └── tests/               # Focused verification tests (when applicable)
+├── studies/                     # Self-contained technical studies
+│   └── <study-name>/            # One isolated directory per topic or prototype
+│       ├── README.md            # What is being explored, setup steps, and key takeaways
+│       ├── package.json         # Isolated dependencies and runnable scripts
+│       ├── package-lock.json    # Pinned dependency versions for reproducibility
+│       ├── tsconfig.json        # TypeScript compiler config (when using TypeScript)
+│       ├── .env.example         # Template of required environment variables (when needed)
+│       ├── src/                 # Study source code
+│       └── tests/               # Focused verification tests (when applicable)
+└── templates/                   # Reusable configuration templates (e.g., tsconfig.json)
 ```
 
 ### Why isolated packages per study?
