@@ -10,11 +10,12 @@ run, and evaluate independently.
 
 ## Scope and purpose
 
-- **What this repository is:** A hands-on engineering lab used to test
+  **What this repository is:** A hands-on engineering lab used to test
   concepts, validate how architectural patterns from my primary Python stack
   translate to Node.js/TypeScript, and document practical findings along the
   way.
-- **What this repository is not:** A monolithic application, a production
+  
+  **What this repository is not:** A monolithic application, a production
   service, or a primary portfolio showcase.
 
 ## Repository architecture
@@ -40,6 +41,59 @@ nodejs-ai-lab/
         └── tests/               # Focused verification tests (when applicable)
 
 ```
+
+### Why isolated packages per experiment?
+
+Prioritizes **dependency freedom**, **zero monorepo friction**, and an **independent lifecycle** 
+so prototypes can evolve or be removed without affecting the rest of the lab.
+
+## Organization conventions
+
+To keep the lab easy to navigate for both the author and external readers, each
+experiment follows a lightweight set of rules:
+
+1. **Descriptive folder naming:** Experiments live under `experiments/` using
+   clear lowercase `kebab-case` names that reflect the topic or capability
+   being explored.
+2. **Mandatory local `README.md`:** Every experiment documents four essentials:
+   - the question, pattern, or technology being tested;
+   - the stack and runtime requirements;
+   - exact commands to install and run it;
+   - brief technical notes or takeaways (what worked, trade-offs, and limits).
+3. **Predictable `npm` scripts:** Where applicable, each `package.json` exposes
+   consistent script names (`dev`, `build`, `typecheck`, `test`) so navigating
+   between experiments stays uniform.
+4. **Secrets hygiene:** API keys and local settings live strictly in `.env`
+   files (ignored by Git). Any required variables are documented in a committed
+   `.env.example`.
+5. **Explicit runtime baseline:** Experiments target modern **Node.js LTS**
+   (declared via `engines` in `package.json` or a `.nvmrc` file when relevant)
+   and favor strict TypeScript when testing typed architectures.
+
+## How to explore and run an experiment
+
+Because instructions are specific to each experiment, this root `README.md`
+only provides the general workflow:
+
+1. Browse the `experiments/` directory and pick a topic of interest.
+2. Open the experiment's local `README.md` to understand its goal, stack, and
+   prerequisites.
+3. Navigate into the folder and install its isolated dependencies:
+
+```bash
+cd experiments/<experiment-name>
+npm install
+```
+
+4. If the experiment includes an `.env.example`, copy it to `.env` and fill in
+   the required values:
+
+```bash
+cp .env.example .env
+```
+
+5. Run the experiment using the scripts documented in its local `README.md`
+   (typically `npm run dev`, `npm run typecheck`, or `npm test`).
 
 
 ## Are you interested in applied AI/ML?
